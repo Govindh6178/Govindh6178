@@ -1,22 +1,24 @@
-﻿# Hi, I’m Govindh
+﻿# Govindh · AI security & model evaluation
 
-I build developer tools and applied AI systems in Python. I’m interested in a practical question — how can a developer check whether an AI suggestion is right?
+I build Python tools to study how AI agents make decisions, where their explanations fail, and which actions should require human approval.
 
-## [Sentinel](https://github.com/Govindh6178/Sentinel) · Investigating Python crashes
+## Can a model suggest the right fix and still write the wrong test?
 
-A service crashes after a release. The newest commit only added a comment. Which change should you investigate?
+In [Sentinel](https://github.com/Govindh6178/Sentinel), a local model restored a guard that made `average([])` return zero. Its proposed test still expected a division error. **The patch matched the reference. The test contradicted it.**
 
-Sentinel follows the failing line back through Git history. A local model can propose a repair and review it in a separate pass. The developer decides what to test and publish.
+[Read my evaluation](https://github.com/Govindh6178/Govindh6178/blob/main/EVALUATION.md) · [Inspect the agent logic](https://github.com/Govindh6178/Sentinel/blob/main/agents.py) · [View CI runs](https://github.com/Govindh6178/Sentinel/actions)
 
-**[Try the browser inspector](https://huggingface.co/spaces/Go78/Sentinel)** · [Read the source](https://github.com/Govindh6178/Sentinel/blob/main/engine.py) · [See CI results](https://github.com/Govindh6178/Sentinel/actions)
-
-> **One-minute trial** — Start with Billing and look for the missing zero check. Then select Line shift. The same statement moved, so the inspector points you toward earlier history. Both examples run in your browser.
-
-The [full local app](https://github.com/Govindh6178/Sentinel#first-run-on-windows) adds Git history, Ollama review, incident tracking and isolated patch tests. The [benchmark](https://github.com/Govindh6178/Sentinel/blob/main/benchmark.py) compares proposed repairs with prior code on five synthetic regressions.
-
-## Other projects
-
-| Project | What you can do |
+| What I evaluate | Evidence |
 | --- | --- |
-| [AI Pipeline Builder](https://github.com/Govindh6178/ai-pipeline-builder) | Connect inputs, text, models and outputs in a visual editor. React Flow and FastAPI help check for cycles. |
-| [Indian AI Policy Assistant](https://github.com/Govindh6178/indian-ai-policy-rag) | Ask plain-English questions about India’s AI policy documents using retrieval-augmented generation. |
+| **Model behavior** | [Five synthetic regressions](https://github.com/Govindh6178/Sentinel/blob/main/benchmark.py) scored against historical Python statements, plus three deliberately incorrect edits. |
+| **Agent permissions** | [Tests for unrecognized tools, invalid edits and reviewer vetoes](https://github.com/Govindh6178/Sentinel/blob/main/test_agents.py). The model has no shell or GitHub write tool. |
+| **Account isolation** | [Tests for cross-account access, revoked credentials and duplicate submissions](https://github.com/Govindh6178/Sentinel/blob/main/test_cloud.py). |
+
+**Try Sentinel in one minute** · [Open the browser inspector](https://huggingface.co/spaces/Go78/Sentinel). Compare **Billing** with **Line shift**. One changes the failing expression and the other only moves it. The browser tool compares code locally. The [full application](https://github.com/Govindh6178/Sentinel#investigation-loop) adds model review and Git history.
+
+## Other work
+
+- [Indian AI Policy Assistant](https://github.com/Govindh6178/indian-ai-policy-rag) — Ask questions about Indian AI policy documents using retrieval-augmented generation.
+- [AI Pipeline Builder](https://github.com/Govindh6178/ai-pipeline-builder) — Design visual workflows and check for cycles with React Flow and FastAPI.
+
+I’m especially interested in evaluating models on unfamiliar cases and checking whether their explanations support their decisions.
